@@ -1,2 +1,4 @@
 User-agent: *
 Allow: /
+
+Sitemap: https://clockoutgame.github.io/sitemap.xml
