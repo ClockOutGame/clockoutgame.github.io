@@ -1,0 +1,14 @@
+{
+  "rules": {
+    "rooms": {
+      "$room": {
+        ".read": "$room.matches(/^(mp|duel)-[0-9][0-9][0-9][0-9]$/)",
+        "$peer": {
+          ".write": "$room.matches(/^(mp|duel)-[0-9][0-9][0-9][0-9]$/) && $peer.length == 20 && (!newData.exists() || newData.hasChild('t'))",
+          "t": { ".validate": "newData.isNumber() && newData.val() <= now" },
+          "$key": { ".validate": "$key.length <= 8 && newData.isString() && newData.val().length <= 1500" }
+        }
+      }
+    }
+  }
+}
